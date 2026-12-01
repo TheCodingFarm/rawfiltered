@@ -18,24 +18,6 @@
 </head>
 
 <body>
-  <!-- TICKER -->
-  <div class="ticker-bar">
-    <div id="ticker-bar-content" class="ticker-track">
-      <span>Parliament session adjourned amid heated debate on new economic bill</span>
-      <span>International peace talks resume after three-month hiatus</span>
-      <span>Tech giant announces massive layoffs amid global slowdown</span>
-      <span>National cricket team qualifies for World Cup semi-finals</span>
-      <span>Exclusive interview: Former PM speaks on corruption allegations</span>
-      <span>Breaking: Supreme Court delivers landmark ruling on press freedom</span>
-      <span>Parliament session adjourned amid heated debate on new economic bill</span>
-      <span>International peace talks resume after three-month hiatus</span>
-      <span>Tech giant announces massive layoffs amid global slowdown</span>
-      <span>National cricket team qualifies for World Cup semi-finals</span>
-      <span>Exclusive interview: Former PM speaks on corruption allegations</span>
-      <span>Breaking: Supreme Court delivers landmark ruling on press freedom</span>
-    </div>
-  </div>
-
   <!-- HEADER -->
   <header>
     <div class="header-inner">
@@ -43,20 +25,23 @@
         <img src="logo.jpg" alt="Raw Filtered" style="height: 48px; width: auto;">
       </div>
       <nav class="nav-links">
+        <!-- CATEGORIES_SSR -->
       </nav>
       <div class="header-actions">
-        <a href="" class="btn-watch">Publish with us</a>
+        <!-- TOP_ACTION_BUTTON_SSR -->
         <button class="menu-icon" onclick="toggleMenu()">☰</button>
       </div>
     </div>
-    <nav class="nav-links mobile-menu" id="mobileMenu"></nav>
+    <div class="nav-links mobile-menu" id="mobileMenu">
+      <!-- CATEGORIES_SSR -->
+    </div>
   </header>
 
   <!-- DATE BAR -->
   <div class="date-bar">
     <div class="date-bar-inner">
       <span>📅 <span id="live-clock"></span></span>
-      <span class="right">◆ EDITION: NATIONAL &nbsp;|&nbsp; STAY INFORMED. STAY RAW.</span>
+      <span class="right"><!-- HEADER_NOTE_SSR --></span>
     </div>
   </div>
 
@@ -64,115 +49,15 @@
 
     <!-- HERO -->
     <div class="hero">
-      <div class="hero-lead">
-        <img src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?w=900&q=80" alt="Main news">
-        <div class="hero-lead-content">
-          <div class="category-tag">Breaking</div>
-          <h1>Supreme Court's Landmark Ruling Reshapes the Future of Press Freedom in the Country</h1>
-          <p>In a historic 5-2 decision, the Supreme Court ruled that journalists cannot be compelled to reveal their
-            sources — a ruling hailed by press freedom advocates as the most significant in two decades.</p>
-          <div class="meta-row">
-            <span class="author">By Arjun Mehta</span>
-            <span class="dot">◆</span>
-            <span>2 hours ago</span>
-            <span class="dot">◆</span>
-            <span>12 min read</span>
-          </div>
-        </div>
-      </div>
-      <div class="hero-side-top">
-        <img src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=600&q=80" alt="Politics"
-          class="hero-side-img">
-        <div class="hero-side-content">
-          <div class="category-tag">Politics</div>
-          <h2>Opposition Calls for Special Session as Economic Data Raises Red Flags</h2>
-          <p>New GDP figures show growth dipping below 5% for the first time, igniting a parliamentary firestorm.</p>
-          <div class="meta-row" style="margin-top: 10px;">
-            <span>Priya Sinha</span>
-            <span class="dot">◆</span>
-            <span>4 hrs ago</span>
-          </div>
-        </div>
-      </div>
-      <div class="hero-side-bottom">
-        <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600&q=80" alt="World"
-          class="hero-side-img">
-        <div class="hero-side-content">
-          <div class="category-tag" style="background: #1a6b3c;">World</div>
-          <h2>Peace Talks Resume: Will the Three-Nation Summit Hold?</h2>
-          <p>Diplomats are cautiously optimistic as all three delegations arrive in Geneva after months of failed
-            negotiations.</p>
-          <div class="meta-row" style="margin-top: 10px;">
-            <span>Rohit Das</span>
-            <span class="dot">◆</span>
-            <span>6 hrs ago</span>
-          </div>
-        </div>
-      </div>
+      <!-- HERO_STORY_SSR -->
     </div>
 
     <!-- LATEST NEWS GRID -->
     <div class="section-header">
       <h3>Latest Stories</h3>
-      <span>View All →</span>
     </div>
     <div class="news-grid">
-      <div class="news-card">
-        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&q=80" alt="Economy">
-        <div class="news-card-content">
-          <div class="category-tag">Economy</div>
-          <h4>Central Bank Holds Rates Steady Amid Global Inflation Concerns</h4>
-          <p>The monetary policy committee voted unanimously to keep the benchmark rate unchanged, citing persistent
-            global headwinds and domestic consumption slowdown.</p>
-          <div class="meta-row" style="margin-top: 12px; font-size: 11px;">
-            <span>3 hrs ago</span>
-            <span class="dot">◆</span>
-            <span>8 min read</span>
-          </div>
-        </div>
-      </div>
-      <div class="news-card">
-        <img src="https://images.unsplash.com/photo-1573164574572-cb89e39749b4?w=600&q=80" alt="Tech">
-        <div class="news-card-content">
-          <div class="category-tag" style="background: #1a3a6b;">Technology</div>
-          <h4>AI Regulation Bill Passes First Reading — What It Means for Startups</h4>
-          <p>The controversial bill requiring AI transparency disclosures has cleared its first parliamentary hurdle,
-            dividing the startup ecosystem.</p>
-          <div class="meta-row" style="margin-top: 12px; font-size: 11px;">
-            <span>5 hrs ago</span>
-            <span class="dot">◆</span>
-            <span>6 min read</span>
-          </div>
-        </div>
-      </div>
-      <div class="news-card">
-        <img src="https://images.unsplash.com/photo-1546552911-cd690c4c4def?w=600&q=80" alt="Society">
-        <div class="news-card-content">
-          <div class="category-tag" style="background: #6b4a1a;">Society</div>
-          <h4>Rural Healthcare Crisis: Thousands of Villages Left Without Doctors</h4>
-          <p>A new report reveals that nearly 4,200 primary health centres across the country have been operating
-            without a resident physician for over two years.</p>
-          <div class="meta-row" style="margin-top: 12px; font-size: 11px;">
-            <span>7 hrs ago</span>
-            <span class="dot">◆</span>
-            <span>10 min read</span>
-          </div>
-        </div>
-      </div>
-      <div class="news-card">
-        <img src="https://images.unsplash.com/photo-1493397212122-2b85dda8106b?w=600&q=80" alt="Environment">
-        <div class="news-card-content">
-          <div class="category-tag" style="background: #1a6b3c;">Environment</div>
-          <h4>Floods Displace 200,000 in Northeast; Government Declares Emergency</h4>
-          <p>Unprecedented rainfall has triggered flooding across six districts, with relief operations underway and the
-            army deployed in critical zones.</p>
-          <div class="meta-row" style="margin-top: 12px; font-size: 11px;">
-            <span>9 hrs ago</span>
-            <span class="dot">◆</span>
-            <span>5 min read</span>
-          </div>
-        </div>
-      </div>
+      <!-- FEATURED_STORIES_SSR -->
     </div>
 
     <!-- INTERVIEWS & RECORDINGS -->
@@ -186,135 +71,15 @@
       </div>
     </div>
 
-    <!-- TWO-COLUMN: MORE NEWS + SIDEBAR -->
-    <div class="two-col">
-      <div>
-        <div class="section-header">
-          <h3>More Stories</h3>
-          <span>View All →</span>
-        </div>
-        <div id="featured-stories" class="article-list">
-          <!-- MORE_STORIES_SSR -->
-        </div>
-      </div>
-
-      <!-- SIDEBAR -->
-      <div class="sidebar">
-        <div class="sidebar-widget">
-          <div class="widget-header">Trending <span>RIGHT NOW</span></div>
-          <div class="trending-list">
-            <div class="trending-item">
-              <div class="trending-num">01</div>
-              <h5>Supreme Court's landmark ruling on press freedom shakes legal establishment</h5>
-            </div>
-            <div class="trending-item">
-              <div class="trending-num">02</div>
-              <h5>Flood emergency: How to help and where relief is being distributed</h5>
-            </div>
-            <div class="trending-item">
-              <div class="trending-num">03</div>
-              <h5>AI Bill explained: What every citizen should know before it becomes law</h5>
-            </div>
-            <div class="trending-item">
-              <div class="trending-num">04</div>
-              <h5>Former FM's exclusive interview: The economy's hidden time bomb</h5>
-            </div>
-            <div class="trending-item">
-              <div class="trending-num">05</div>
-              <h5>Pharma leaks: The full story behind drug pricing manipulation</h5>
-            </div>
-          </div>
-        </div>
-
-        <div class="sidebar-widget">
-          <div class="widget-header">Follow Us</div>
-          <div class="social-links">
-            <a href="https://youtube.com/@rawfiltered?si=zWJvUlJgmqgyKnJ8" class="social-btn yt"><span
-                class="icon">▶</span> YouTube Channel <span class="count">124K Subscribers</span></a>
-            <a href="https://www.instagram.com/rawfiltered?igsh=MTY5cTRkNXF2c3VmMA==" class="social-btn ig"><span
-                class="icon">◈</span> Instagram <span class="count">89K Followers</span></a>
-          </div>
-        </div>
-
-        <div class="sidebar-widget">
-          <div class="widget-header">Newsletter</div>
-          <div class="newsletter-widget">
-            <p>Get unfiltered news delivered to your inbox. No spam. No fluff. Just the truth.</p>
-            <input type="email" class="newsletter-input" placeholder="your@email.com">
-            <button class="btn-subscribe">Subscribe Free</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- OPINION STRIP -->
-    <div class="opinion-strip">
-      <div class="opinion-inner">
-        <div class="section-header">
-          <h3>Opinion & Analysis</h3>
-          <span style="color: var(--mid);">All Opinions →</span>
-        </div>
-        <div class="opinion-grid">
-          <div class="opinion-card">
-            <div class="opinion-quote">The courts have spoken — now it's time for newsrooms to act with the courage this
-              ruling demands.</div>
-            <div class="opinion-author">
-              <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="" class="author-avatar">
-              <div>
-                <div class="author-name">ANIKA BOSE</div>
-                <div class="author-role">Senior Editor, Raw Filtered</div>
-              </div>
-            </div>
-          </div>
-          <div class="opinion-card">
-            <div class="opinion-quote">Regulating AI without involving the people who build it is like writing traffic
-              laws without consulting drivers.</div>
-            <div class="opinion-author">
-              <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="" class="author-avatar">
-              <div>
-                <div class="author-name">VIKRAM NAIR</div>
-                <div class="author-role">Technology Analyst</div>
-              </div>
-            </div>
-          </div>
-          <div class="opinion-card">
-            <div class="opinion-quote">When 4,200 health centres have no doctor, we are not facing a policy failure — we
-              are facing a moral collapse.</div>
-            <div class="opinion-author">
-              <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="" class="author-avatar">
-              <div>
-                <div class="author-name">DR. SUNITA PILLAI</div>
-                <div class="author-role">Public Health Researcher</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TOPICS -->
-    <div class="topics-section">
+    <div>
       <div class="section-header">
-        <h3>Explore Topics</h3>
+        <h3>More Stories</h3>
+        <span>View All →</span>
       </div>
-      <div class="topics-cloud">
-        <div class="topic-tag hot">🔥 Press Freedom <span class="count">(24)</span></div>
-        <div class="topic-tag">Politics <span class="count">(148)</span></div>
-        <div class="topic-tag hot">🔥 Flood Relief <span class="count">(18)</span></div>
-        <div class="topic-tag">Economy <span class="count">(96)</span></div>
-        <div class="topic-tag">Technology & AI <span class="count">(63)</span></div>
-        <div class="topic-tag">Healthcare <span class="count">(44)</span></div>
-        <div class="topic-tag hot">🔥 Exclusive Interviews <span class="count">(31)</span></div>
-        <div class="topic-tag">Environment <span class="count">(52)</span></div>
-        <div class="topic-tag">Business <span class="count">(87)</span></div>
-        <div class="topic-tag">World Affairs <span class="count">(71)</span></div>
-        <div class="topic-tag">Sports <span class="count">(38)</span></div>
-        <div class="topic-tag">Investigations <span class="count">(19)</span></div>
-        <div class="topic-tag">Culture <span class="count">(29)</span></div>
-        <div class="topic-tag">Science <span class="count">(22)</span></div>
+      <div id="featured-stories" class="article-list">
+        <!-- MORE_STORIES_SSR -->
       </div>
     </div>
-
   </main>
 
   <!-- FOOTER -->
@@ -322,36 +87,20 @@
     <div class="footer-top">
       <div class="footer-brand">
         <div class="logo">
-          <img src="logo.jpg" alt="Raw Filtered" style="height: 40px; width: 200px;">
+          <img src="logo.jpg" alt="Raw Filtered" style="height: auto; width: 200px;">
         </div>
-        <p>Uncut. Unbiased. Unfiltered. We believe in journalism that holds power accountable and gives voice to the
-          stories that matter — no spin, no agenda, just the raw truth.</p>
+        <p><!-- FOOTER_TAGLINE_SSR --></p>
         <div class="footer-social">
-          <a class="fsoc">▶</a>
-          <a class="fsoc">◈</a>
-          <a class="fsoc">𝕏</a>
-          <a class="fsoc">in</a>
+          <!-- SOCIAL_MEDIA_LOGO_ONLY_SSR -->
         </div>
       </div>
       <div class="footer-col">
         <h5>Sections</h5>
-        <a href="#">Politics</a>
-        <a href="#">World</a>
-        <a href="#">Business & Economy</a>
-        <a href="#">Technology</a>
-        <a href="#">Society</a>
-        <a href="#">Environment</a>
-        <a href="#">Sports</a>
-        <a href="#">Culture</a>
+        <!-- CATEGORIES_SSR -->
       </div>
       <div class="footer-col">
         <h5>Media</h5>
-        <a href="https://youtube.com/@rawfiltered?si=zWJvUlJgmqgyKnJ8">YouTube Channel</a>
-        <a href="https://www.instagram.com/rawfiltered?igsh=MTY5cTRkNXF2c3VmMA==">Instagram Reels</a>
-        <a href="#">Interviews Archive</a>
-        <a href="#">Press Recordings</a>
-        <a href="#">Documentaries</a>
-        <a href="#">Live Coverage</a>
+        <!-- SOCIAL_MEDIA_SSR -->
       </div>
       <div class="footer-col">
         <h5>Company</h5>
@@ -365,13 +114,13 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Raw Filtered Media. All rights reserved.</span>
+      <span><!-- FOOTER_LEFT_BOTTOMLINE_SSR --></span>
       <span>
         <a href="#">Terms</a> &nbsp;·&nbsp;
         <a href="#">Privacy</a> &nbsp;·&nbsp;
         <a href="#">Cookie Policy</a>
       </span>
-      <span>Built with integrity. Powered by truth.</span>
+      <span><!-- FOOTER_RIGHT_BOTTOMLINE_SSR --></span>
     </div>
   </footer>
 </body>

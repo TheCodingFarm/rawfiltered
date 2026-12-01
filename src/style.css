@@ -521,6 +521,23 @@ main {
     .footer-social {
       display: flex;
       gap: 10px;
+      align-items: center;
+    }
+
+    .footer-col a {
+      display: flex;          /* Aligns the icon and text horizontally */
+      align-items: center;    /* Vertically centers the text with the image */
+      gap: 10px;              
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .footer-col a img {
+      display: block;         /* Removes extra inline baseline spacing */
+      width: 24px;            /* Adjust to your desired larger icon size */
+      height: 24px;
+      object-fit: contain;    /* Keeps the icon aspect ratio clean */
+      flex-shrink: 0;         /* Prevents the icon from shrinking */
     }
 
     .fsoc {

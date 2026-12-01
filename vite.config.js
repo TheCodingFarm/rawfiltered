@@ -2,8 +2,10 @@ import { defineConfig } from 'vite'
 import { compression } from 'vite-plugin-compression2';
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
 import fs from 'node:fs';
-import { renderStoryCardHTML } from './ssr/featured_stories_ssr';
+import { renderStoryCardHTML } from './ssr/latest_stories_ssr';
 import { renderInterviewCardHTML } from './ssr/featured_interview_ssr';
+import { renderHeroLeadHTML,renderSideTopHTML,renderSideBottomHTML } from './ssr/hero_stories_ssr';
+import { renderFeaturedStoryCardHTML } from './ssr/featured_stories_ssr';
 
 function fetchJSONData(filePath) {
   return JSON.parse(fs.readFileSync(filePath, 'utf-8'));
@@ -11,33 +13,73 @@ function fetchJSONData(filePath) {
 
 // https://vite.dev/config/
 export default defineConfig({
+  cacheDir: '/tmp/vite-userportal-cache',
   plugins: [
     {
       name: 'inject-latest-news',
       transformIndexHtml(html) {
+        //dirs
+        const storyDir = '/src/assets/Images/Stories/';
+
+        // Metadata SSR Injection
+        const metadata = fetchJSONData('./src/assets/config/metadata.json');
+        html = html.replace('<!-- HEADER_NOTE_SSR -->', metadata['header-note']);
+        html = html.replace('<!-- FOOTER_TAGLINE_SSR -->', metadata['footer-tagline']);
+        html = html.replace('<!-- FOOTER_RIGHT_BOTTOMLINE_SSR -->', metadata['footer-right-bottomline']);
+        html = html.replace('<!-- FOOTER_LEFT_BOTTOMLINE_SSR -->', metadata['footer-left-bottomline']);
+        html = html.replace('<!-- TOP_ACTION_BUTTON_SSR -->', `<a href="${metadata['top_action_button_link']}" class="action-btn">${metadata['top_action_button_text']}</a>`);
+
+        // Social Media Links SSR Injection
+        const socialMediaLinks = fetchJSONData('./src/assets/config/social-media.json');
+        const socialMediaShortHTML = socialMediaLinks.map(link => {
+          return `<a href="${link.url}" target="_blank" rel="noopener noreferrer"><img src="/src/assets/Images/socialmedia/${link.icon}" alt="${link.name}"></a>`;
+        }).join('');
+        html = html.replace('<!-- SOCIAL_MEDIA_LOGO_ONLY_SSR -->', socialMediaShortHTML);
+        
+        const socialMediaHTML = socialMediaLinks.map(link => {
+          return `<a href="${link.url}" target="_blank" rel="noopener noreferrer"><img src="/src/assets/Images/socialmedia/${link.icon}" alt="${link.name}">${link.name}</a>`;
+        }).join('');
+        html = html.replace('<!-- SOCIAL_MEDIA_SSR -->', socialMediaHTML);
+
         // News Nav Categories SSR Injection
         const categories = fetchJSONData('./src/assets/config/news-categories.json');
         const HomeLinkHTML = `<a href="#home">Home</a>`;
         const NavLinksHTML = HomeLinkHTML + categories.map(category => {
           return `<a href="#${category.ID}">${category.Title}</a>`;
-        }).join('')+ "</nav>";
-        html = html.replaceAll('</nav>', NavLinksHTML);
+        }).join('');
+        html = html.replaceAll('<!-- CATEGORIES_SSR -->', NavLinksHTML);
+
+        // Hero Stories SSR Injection
+        const heroStories = fetchJSONData('./src/assets/Stories/lead_stories.json');
+        const leadstoryimageUrl = storyDir + heroStories.lead_story.image_file_name;
+        const heroSideTopStoryimageUrl = storyDir + heroStories.side_top_story.image_file_name;
+        const heroSideBottomStoryimageUrl = storyDir + heroStories.side_bottom_story.image_file_name;
+        const backedHeroLeadHTML = renderHeroLeadHTML(heroStories.lead_story, leadstoryimageUrl);
+        const backedHeroSideTopHTML = renderSideTopHTML(heroStories.side_top_story, heroSideTopStoryimageUrl);
+        const backedHeroSideBottomHTML = renderSideBottomHTML(heroStories.side_bottom_story, heroSideBottomStoryimageUrl);
+        
+        html = html.replace('<!-- HERO_STORY_SSR -->', [backedHeroLeadHTML, backedHeroSideTopHTML, backedHeroSideBottomHTML].join(''));
+
+        // Featured Stories SSR Injection
+        const featuredStories = fetchJSONData('./src/assets/Stories/featured-stories.json');
+        const backedFeaturedStoriesHTML = featuredStories.map(story => {
+          const imageUrl = storyDir + story.image_file_name;
+          return renderFeaturedStoryCardHTML(story, imageUrl);
+        }).join('');
+        html = html.replace('<!-- FEATURED_STORIES_SSR -->', backedFeaturedStoriesHTML);
 
         // Featured Interviews SSR Injection
         const interviews = fetchJSONData('./src/assets/config/featured-interview.json');
         const backedInterviewsHTML = interviews.map(interview => {
-          const imageUrl = `/src/assets/Images/${interview.ImageID}.jpeg`;
+          const imageUrl = `/src/assets/Images/Interviews/${interview.ImageID}.jpeg`;
           return renderInterviewCardHTML(interview, imageUrl);
         }).join('');
         html = html.replace('<!-- FEATURED_INTERVIEWS_SSR -->', backedInterviewsHTML);
 
-        // Featured Stories SSR Injection
-
-
         // More Stories SSR Injection
-        const stories = fetchJSONData('./src/assets/config/featured-stories.json');
+        const stories = fetchJSONData('./src/assets/Stories/more-stories.json');
         const backedStoriesHTML = stories.map(story => {
-          const imageUrl = `/src/assets/Images/${story.ImageID}.jpeg`;
+          const imageUrl = storyDir+story.ImageFileName;
           return renderStoryCardHTML(story, imageUrl);
         }).join('');
         html = html.replace('<!-- MORE_STORIES_SSR -->', backedStoriesHTML);

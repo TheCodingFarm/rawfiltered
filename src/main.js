@@ -18,7 +18,6 @@ import './page-loaders/components/header/header.css';
 import startDateBar from './page-loaders/components/date-bar/date-bar.js';
 import './page-loaders/components/hero/hero.js';
 import './page-loaders/components/news-grid/news-grid.js';
-import initTickerBar from './page-loaders/components/ticker-bar/ticker-bar.js';
 import './page-loaders/components/interview-section/interview-section.css';
 
 startDateBar();
