@@ -1,0 +1,23 @@
+[
+    {
+        "text":"Parliament session adjourned amid heated debate on new economic bill",
+        "StoryID": 1
+    },
+    {
+        "text":"Tech stocks soar as market reacts to positive earnings reports",
+        "StoryID": 2
+    },
+    {
+        "text":"Local community rallies to support small businesses during holiday season",
+        "StoryID": 3
+    },
+    {
+        "text":"New study reveals significant impact of climate change on coastal cities",
+        "StoryID": 4
+    },
+    {
+        "text":"Sports team clinches championship title in thrilling final match",
+        "StoryID": 5
+    }
+
+]

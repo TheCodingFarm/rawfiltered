@@ -1,0 +1,47 @@
+[
+    {
+        "Title": "Retail Giants Report Record Losses as Online Shopping Dominates Market",
+        "Description": "The country's top five brick-and-mortar retail chains posted combined losses exceeding ₹8,000 crore in the last quarter.",
+        "ImageID": "story1",
+        "DateTime": "2024-06-15 10:00:00",
+        "Author": "Meera Kapoor",
+        "Category": "Business",
+        "CategoryColor": "#FF5733"
+    },
+    {
+        "Title": "Breakthrough in Renewable Energy: Scientists Develop Ultra-Efficient Solar Panels",
+        "Description": "A team of researchers has unveiled solar panels that convert sunlight to electricity with unprecedented efficiency.",
+        "ImageID": "story2",
+        "DateTime": "2024-06-14 14:30:00",
+        "Author": "Arjun Mehta",
+        "Category": "Technology",
+        "CategoryColor": "#33C3FF"
+    },
+    {
+        "Title": "Historic Peace Agreement Signed Between Rival Nations",
+        "Description": "After decades of conflict, the two nations have signed a landmark peace treaty, promising a new era of cooperation.",
+        "ImageID": "story3",
+        "DateTime": "2024-06-13 09:15:00",
+        "Author": "Sanya Rao",
+        "Category": "Politics",
+        "CategoryColor": "#28A745"
+    },
+    {
+        "Title": "Global Health Summit Convenes to Address Emerging Infectious Diseases",
+        "Description": "World leaders and health experts gather to discuss strategies for combating new infectious diseases.",
+        "ImageID": "story4",
+        "DateTime": "2024-06-12 11:45:00",
+        "Author": "Dr. Anil Sharma",
+        "Category": "Health",
+        "CategoryColor": "#FFC107"
+    },
+    {
+        "Title": "Breakthrough in Quantum Computing Promises Faster Data Processing",
+        "Description": "A new quantum algorithm has been developed that could revolutionize data processing speeds.",
+        "ImageID": "story5",
+        "DateTime": "2024-06-11 16:20:00",
+        "Author": "Priya Desai",
+        "Category": "Science",
+        "CategoryColor": "#6F42C1"
+    }
+]
