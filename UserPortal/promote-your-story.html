@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promote Your Story — Raw Filtered</title>
+  <link rel="icon" type="png" href="/logo.jpg">
+  <script type="module" src="/src/promote-form.js"></script>
+</head>
+<body>
+  <main class="company-page">
+    <a class="company-back" href="/">← Back to Home</a>
+    <h1>Promote Your Story</h1>
+    <p>Bid for hero and featured placement. Highest bids fill: Hero Lead → Top Side → Bottom Side → Featured News (up to 4). All slots are measured with views, clicks, and retention scoring.</p>
+    <form id="promote-form" class="promo-form">
+      <label>
+        Placement tier
+        <select name="placement" required>
+          <option value="hero_lead">Hero Lead (highest bid)</option>
+          <option value="hero_side_top">Hero Top Side (2nd tier)</option>
+          <option value="hero_side_bottom">Hero Bottom Side (3rd tier)</option>
+          <option value="featured_news">Featured News grid</option>
+        </select>
+      </label>
+      <label>
+        Proposed headline
+        <input name="headline" type="text" required maxlength="160" />
+      </label>
+      <label>
+        Short summary
+        <textarea name="summary" rows="4" required maxlength="500"></textarea>
+      </label>
+      <label>
+        Bid amount (INR)
+        <input name="bid" type="number" min="1000" step="500" required />
+      </label>
+      <label>
+        Phone number
+        <input id="phone" name="phone" type="tel" required pattern="[+0-9\\-\\s]{10,16}" placeholder="+91-98765-43210" />
+      </label>
+      <label class="checkbox-row">
+        <input id="whatsapp-same" type="checkbox" checked />
+        WhatsApp number is same as phone (saves one field in our database)
+      </label>
+      <label>
+        WhatsApp number (optional if same as phone)
+        <input id="whatsapp" name="whatsapp" type="tel" readonly placeholder="Auto-filled when checked above" />
+      </label>
+      <p class="form-note">We store one WhatsApp field when the checkbox is selected to keep your records compact in Firebase.</p>
+      <button type="submit">Submit placement request</button>
+      <p id="form-status" class="form-note" role="status"></p>
+    </form>
+  </main>
+</body>
+</html>

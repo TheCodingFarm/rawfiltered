@@ -2,10 +2,10 @@ import { defineConfig } from 'vite'
 import { compression } from 'vite-plugin-compression2';
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
 import fs from 'node:fs';
-import { renderStoryCardHTML } from './ssr/latest_stories_ssr';
-import { renderInterviewCardHTML } from './ssr/featured_interview_ssr';
-import { renderHeroLeadHTML,renderSideTopHTML,renderSideBottomHTML } from './ssr/hero_stories_ssr';
-import { renderFeaturedStoryCardHTML } from './ssr/featured_stories_ssr';
+import { renderStoryCardHTML } from './ssr/latest_stories_ssr.js';
+import { renderInterviewCardHTML } from './ssr/featured_interview_ssr.js';
+import { renderHeroLeadHTML,renderSideTopHTML,renderSideBottomHTML } from './ssr/hero_stories_ssr.js';
+import { renderFeaturedStoryCardHTML } from './ssr/featured_stories_ssr.js';
 
 function fetchJSONData(filePath) {
   return JSON.parse(fs.readFileSync(filePath, 'utf-8'));
@@ -76,13 +76,13 @@ export default defineConfig({
         }).join('');
         html = html.replace('<!-- FEATURED_INTERVIEWS_SSR -->', backedInterviewsHTML);
 
-        // More Stories SSR Injection
-        const stories = fetchJSONData('./src/assets/Stories/more-stories.json');
+        // Trending Stories SSR Injection (Admin syncs from Firebase periodically)
+        const stories = fetchJSONData('./src/assets/Stories/trending-stories.json');
         const backedStoriesHTML = stories.map(story => {
           const imageUrl = storyDir+story.ImageFileName;
           return renderStoryCardHTML(story, imageUrl);
         }).join('');
-        html = html.replace('<!-- MORE_STORIES_SSR -->', backedStoriesHTML);
+        html = html.replace('<!-- TRENDING_STORIES_SSR -->', backedStoriesHTML);
 
         return html;
       }
@@ -96,6 +96,21 @@ export default defineConfig({
     compression({ algorithms: ['gzip', 'brotliCompress'] }),
   ],
   build: {
+    rollupOptions: {
+      input: {
+        main: 'index.html',
+        about: 'about-raw-filtered.html',
+        editorial: 'editorial-policy.html',
+        advertise: 'advertise-with-us.html',
+        contact: 'contact-us.html',
+        corrections: 'corrections.html',
+        privacy: 'privacy-policy.html',
+        terms: 'terms.html',
+        cookies: 'cookie-policy.html',
+        promote: 'promote-your-story.html',
+        membership: 'membership.html',
+      },
+    },
     // Targets modern browsers to avoid shipping bloated legacy polyfills
     target: 'es2022',
     // Splits CSS by async chunks so pages only load the styles they need

@@ -1,6 +1,7 @@
 export function renderStoryCardHTML(storyData, imageUrl) {
+  const storyId = storyData.StoryId ?? '';
   return `
-    <div class="story-card">
+    <div class="story-card" data-story-id="${storyId}">
       <div class="article-item">
         <img src="${imageUrl}" alt="Image Showing ${storyData.Title}" loading="lazy" decoding="async">
         <div class="article-item-content">

@@ -1,5 +1,10 @@
 import './style.css'
-// src/main.js
+import './page-styles/home/header.css';
+import './page-styles/home/hero.css';
+import './page-styles/home/news-grid.css';
+import './page-styles/home/interview-section.css';
+import './page-styles/home/featured-story.css';
+
 import '@fontsource/bebas-neue/400.css';
 
 import '@fontsource/dm-serif-display/400.css';
@@ -13,20 +18,16 @@ import '@fontsource/dm-sans/600.css';
 import '@fontsource/space-mono/400.css';
 import '@fontsource/space-mono/700.css';
 
-import './style.css';
-import './page-loaders/components/header/header.css';
+import './page-loaders/components/header/header.js';
 import startDateBar from './page-loaders/components/date-bar/date-bar.js';
-import './page-loaders/components/hero/hero.js';
-import './page-loaders/components/news-grid/news-grid.js';
-import './page-loaders/components/interview-section/interview-section.css';
+import mountSearchBar from './page-loaders/components/search-bar/search-bar.js';
+import startTrendingSection from './page-loaders/components/trending-section/trending-section.js';
+import { initAnalytics } from './firebase/analytics.js';
 
 startDateBar();
-initTickerBar();
-
-function toggleMenu() {
-  const menu = document.getElementById('mobileMenu');
-  menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
-}
+mountSearchBar();
+startTrendingSection();
+initAnalytics();
 
 // Animate cards on scroll
 const observer = new IntersectionObserver((entries) => {

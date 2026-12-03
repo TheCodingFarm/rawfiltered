@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Membership — Raw Filtered</title>
+  <link rel="icon" type="png" href="/logo.jpg">
+  <script type="module" src="/src/membership.js"></script>
+</head>
+<body>
+  <main class="company-page">
+    <a class="company-back" href="/">← Back to Home</a>
+    <h1>Raw Filtered Membership</h1>
+    <p>Unlock exclusive interviews and full session recordings. Public previews remain free; the latest exclusive in each row is marked with a lock on the homepage.</p>
+    <div id="membership-auth" class="promo-form">
+      <label>
+        Email
+        <input id="member-email" type="email" required autocomplete="email" />
+      </label>
+      <label>
+        Password
+        <input id="member-password" type="password" required minlength="8" autocomplete="current-password" />
+      </label>
+      <button type="button" id="member-signin">Sign in</button>
+      <button type="button" id="member-signup">Create account</button>
+    </div>
+    <section id="membership-pay" hidden>
+      <h2>Activate membership</h2>
+      <p>Pay securely via Razorpay. Configure keys in <code>src/firebase/config.js</code>.</p>
+      <button type="button" id="member-pay">Pay with Razorpay</button>
+    </section>
+    <p id="membership-status" class="form-note" role="status"></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,1 @@
+export { firebaseConfig, razorpayKeyId } from './config.example.js';
