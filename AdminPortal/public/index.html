@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raw Filtered — Admin Portal</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #1a1812; background: #f5f0e8; }
+    body { max-width: 720px; margin: 40px auto; padding: 0 20px; }
+    h1 { font-size: 1.75rem; }
+    button { margin: 6px 6px 6px 0; padding: 10px 14px; cursor: pointer; }
+    pre { background: #fff; padding: 12px; overflow: auto; border: 1px solid #c8bfa8; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  </style>
+</head>
+<body>
+  <h1>Raw Filtered Admin</h1>
+  <p>Local CMS for <strong>TechEnt Group LLP</strong> · writes to <code>UserPortal/src/assets</code> · preview &amp; publish User Portal.</p>
+  <div class="row">
+    <button id="btn-health">Check health</button>
+    <button id="btn-assets">List assets root</button>
+    <button id="btn-preview-start">Start preview (Vite)</button>
+    <button id="btn-preview-stop">Stop preview</button>
+    <button id="btn-publish">Build for Cloudflare Pages</button>
+    <button id="btn-backup">Backup CMS database</button>
+  </div>
+  <pre id="output">Ready.</pre>
+  <p><small>On Windows 10: run <code>npm start</code> from AdminPortal. One-click Cloudflare deploy: add Wrangler credentials in a future release.</small></p>
+  <script>
+    const out = document.getElementById('output');
+    async function api(path, method = 'GET', body) {
+      const res = await fetch(path, {
+        method,
+        headers: body ? { 'Content-Type': 'application/json' } : undefined,
+        body: body ? JSON.stringify(body) : undefined,
+      });
+      const data = await res.json();
+      out.textContent = JSON.stringify(data, null, 2);
+    }
+    document.getElementById('btn-health').onclick = () => api('/api/health');
+    document.getElementById('btn-assets').onclick = () => api('/api/assets/list');
+    document.getElementById('btn-preview-start').onclick = () => api('/api/preview/start', 'POST');
+    document.getElementById('btn-preview-stop').onclick = () => api('/api/preview/stop', 'POST');
+    document.getElementById('btn-publish').onclick = () => api('/api/publish', 'POST');
+    document.getElementById('btn-backup').onclick = () => api('/api/cms/backup', 'POST');
+  </script>
+</body>
+</html>
